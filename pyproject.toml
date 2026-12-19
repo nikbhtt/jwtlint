@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jwtlint"
+version = "0.1.0"
+description = "Audit JWT settings and sample tokens from your own services: alg none, weak HMAC secrets, algorithm confusion, missing claims, long lifetimes, key rotation."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Nikhil Bhatt"}]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+jwtlint = "jwtlint.cli:main"
+
+[tool.setuptools]
+packages = ["jwtlint"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
