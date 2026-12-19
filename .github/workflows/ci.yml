@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[test]"
+      - name: Tests
+        run: pytest -q
+      - name: Good example passes the gate
+        run: jwtlint --config examples/good.json --today 2026-12-19
+      - name: Weak example is caught (exit code 1 expected)
+        run: |
+          set +e
+          jwtlint --config examples/weak.json --tokens examples/tokens.txt --today 2026-12-19
+          test $? -eq 1
