@@ -1,0 +1,29 @@
+{
+  "service": "billing-api (example)",
+  "algorithms": [
+    "RS256"
+  ],
+  "issuer": "https://auth.example.test",
+  "audience": "billing-api",
+  "access_token_ttl_seconds": 900,
+  "refresh_token_ttl_seconds": 1209600,
+  "leeway_seconds": 30,
+  "verify": {
+    "signature": true,
+    "exp": true,
+    "aud": true,
+    "iss": true
+  },
+  "jwks": {
+    "keys": [
+      {
+        "kty": "RSA",
+        "alg": "RS256",
+        "kid": "2026-11",
+        "n": "udANtEatytuc_psmlyJ5MkjISas9-fIdnV1zlprwKHYPhuUqEupUXZc9xkZ6DIs_JL7bcIw6aEM1L4DfPg7nnDaYG_eoc6OqwuVBJb2H9Rz33OweJtRzKd-m3x_VfMT190_JqoZXaKINrjyu3Rq0poXn2yilTDjJUXoE_gWWTE-fWbm-_6f34UlYwqQu3IKQRovXK4rn0BIeJOyGobQlyPwjZMeHt4wpbnWUtIZHQHxnIg7GW0jVaGQ46NfFcCs0cH19IqvDr_THr39F8NjSV8ZCQSEQpVFmV0Oy_rPyWAFZWfxbuxGW7KBefiH7Lwd7czH6XYSBaoOY5oruxSoVSQ",
+        "e": "AQAB",
+        "created": "2026-11-01"
+      }
+    ]
+  }
+}

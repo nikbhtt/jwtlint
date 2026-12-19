@@ -1,0 +1,30 @@
+{
+  "service": "orders-api (example)",
+  "algorithms": [
+    "HS256",
+    "RS256",
+    "none"
+  ],
+  "secret": "changeme",
+  "issuer": "https://auth.example.test",
+  "audience": "",
+  "access_token_ttl_seconds": 86400,
+  "refresh_token_ttl_seconds": 7776000,
+  "leeway_seconds": 600,
+  "verify": {
+    "signature": true,
+    "exp": false,
+    "aud": false
+  },
+  "jwks": {
+    "keys": [
+      {
+        "kty": "RSA",
+        "alg": "RS256",
+        "n": "M79K7uD8GYSAwz6uczIB7tUOQEcmwmR6ZyLOpMs9-hzeKWDQUTJkQPEGySTWbuvweQzWwDDY3xUU_nizi6qhJJP4MZAL5OTAOetInWinvfUX9wgu8Ep3iYVYjN020HycMmjz3T6TME5WYkr7zE2zdcGZUDcEr1GJ0CpZrBXPxl8",
+        "e": "AQAB",
+        "created": "2025-01-10"
+      }
+    ]
+  }
+}
